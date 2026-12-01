@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baggage Calculator - Example title</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="main-container">
+        <header>
+            <h1>Rokkenjima Airport</h1>
+            <p>Baggage Fee and Weight Calculator</p>
+        </header>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="guide.html" target="_self">Airport Guide</a>
+            <a href="documents.html" target="_self">Documents &amp; Visa</a>
+            <a href="baggage.html" target="_self">Baggage Rules</a>
+            <a href="checklist.html" target="_self">Pre-Flight Checklist</a>
+            <a href="calculator.html" target="_self">Baggage Calculator</a>
+            <a href="faq.html">Tips, FAQ &amp; Contacts</a>
+        </nav>
+
+        <div class="content-area">
+            <section class="info-box">
+                <h2>Calculate Excess Baggage Fees</h2>
+                <p>Type your allowed weight and actual bag weight to calculate fees automatically:</p>
+                <form oninput="
+                    var excess = Number(actualWeight.value) - Number(allowedWeight.value);
+                    if (excess < 0) { excess = 0; }
+                    excessResult.value = excess;
+                    feeResult.value = excess * 500;
+                ">
+                    <p>
+                        <label>Allowed Baggage Weight (kg):</label><br>
+                        <input type="number" id="allowedWeight" value="20" min="0">
+                    </p>
+                    <p>
+                        <label>Your Actual Bag Weight (kg):</label><br>
+                        <input type="number" id="actualWeight" value="20" min="0">
+                    </p>
+                    <p>
+                        <strong>Excess Weight:</strong> <output name="excessResult">0</output> kg<br>
+                        <strong>Estimated Excess Fee (₱500 per extra kg):</strong> ₱<output name="feeResult">0</output>
+                    </p>
+                </form>
+            </section>
+        </div>
+
+        <footer>
+            <p>Rokkenjima Airport | Airport and Travel Information Desk</p>
+        </footer>
+    </div>
+</body>
+</html>
